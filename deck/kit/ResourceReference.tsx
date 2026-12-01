@@ -20,7 +20,11 @@ export function ResourceMark({ r, size = 60, fit = 0.62 }: { r: Resource; size?:
   if (r.logo && r.logoKind === "icon")
     return <img src={r.logo} alt="" width={size} height={size} className="flex-none" style={{ width: size, height: size, borderRadius: size * 0.24, objectFit: "cover" }} draggable={false} />;
   return (
-    <span className="flex flex-none items-center justify-center" style={{ width: size, height: size, borderRadius: size * 0.24, background: r.tile ?? D.panel3 }}>
+    <span
+      className="flex flex-none items-center justify-center"
+      // tileDark: the tile follows the device's light/dark mode, as the logo file itself does (Mobbin)
+      style={{ width: size, height: size, borderRadius: size * 0.24, background: r.tileDark ? `light-dark(${r.tile ?? D.panel3}, ${r.tileDark})` : (r.tile ?? D.panel3), colorScheme: r.tileDark ? "light dark" : undefined }}
+    >
       {r.logo ? (
         <img src={r.logo} alt="" width={size * fit} height={size * fit} style={{ width: size * fit, height: size * fit, objectFit: "contain" }} draggable={false} />
       ) : (

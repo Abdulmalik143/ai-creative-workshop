@@ -20,7 +20,7 @@ Workshop deck «الذكاء الاصطناعي في المجالات الإبد
   (`deck/content/resources.ts`, `refs.ts`) and in the presenter's notes. The deck's own navigation (keys,
   toolbar, overview, presenter window) stays.
 - Exception, only when the owner asks for it by name: a hidden link on one element. It shows nothing (the
-  deck's own cursor, no underline, arrow, hover or focus ring) and opens in a new tab. Current: slide 17's
+  deck's own cursor, no underline, arrow, hover or focus ring) and opens in a new tab. Current: slide 16's
   Higgsfield still opens the channel's Videos page (`MEDIA.s17Higgsfield.link`, owner 2026-11-24).
 - The audience sees a projected screen: a design must not depend on hover or pointer effects, and every
   visual is judged by how it reads from the back of the room.

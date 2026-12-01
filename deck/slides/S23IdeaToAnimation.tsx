@@ -3,7 +3,6 @@
 import { BulbIcon, Image01Icon, Link01Icon, PlayIcon, TextIcon } from "@hugeicons/core-free-icons";
 import { S23, TRACK } from "../content/copy";
 import { D, EASE } from "../theme";
-import { useBeats } from "../kit/beats";
 import { Show } from "../kit/Show";
 import { Arrow, SketchLayer } from "../kit/Sketch";
 import { Icon, SlideTitle } from "../kit/ui";
@@ -13,8 +12,15 @@ import { stepper, type SlideProps, type StepDef } from "../types";
 
 export const steps: StepDef[] = [
   { key: "title", label: "العنوان ومسار الـWorkflow" },
-  { key: "flow", label: "نقرة واحدة: الفكرة والمراجع ← الوكيل ← المشاهد ← الحركة والصوت ← الفيديو" },
+  { key: "idea", label: "الفكرة والمراجع" },
+  { key: "agent", label: "الوكيل" },
+  { key: "scenes", label: "بناء المشاهد: الـStoryboard" },
+  { key: "motion", label: "الحركة والصوت" },
+  { key: "video", label: "الفيديو النهائي" },
 ];
+
+/** one stage per click, right to left; what is shown stays (owner, 2026-11-30). The flow rail follows these keys. */
+const STAGES = ["idea", "agent", "scenes", "motion", "video"] as const;
 
 const RAIL = { x: 160, y: 196, w: 1600 };
 /** columns, right to left */
@@ -40,8 +46,6 @@ const BOARD_Y = LABEL_Y - BOARD.gap - Math.round(BOARD.size * 1.25);
 /** frame 0 («مشهد 1») is the rightmost: the row reads right to left */
 const sceneX = (i: number) => SCN_X + (2 - i) * (SCN.w + SCN.gap);
 
-// one click, these beats (ms)
-const B = { idea: 100, toAgent: 1000, scenes: 1800, motion: 2900, video: 3900, closing: 4900 };
 
 /**
  * What each storyboard frame shows. Everything is placed relative to the frame, with an inset, so nothing touches
@@ -114,13 +118,14 @@ function FinalFrame() {
  */
 export default function S23IdeaToAnimation({ step }: SlideProps) {
   const s = stepper(steps, step);
-  const b = useBeats(step, s.idx("flow"), [B.idea, B.toAgent, B.scenes, B.motion, B.video, B.closing]);
-  const now = !s.at("flow") ? -1 : b >= 6 ? 5 : b - 1 < 0 ? 0 : Math.min(4, b - 1);
+  // the rail: the stage just revealed is "now", the ones before it "done"
+  const now = STAGES.findLastIndex((k) => s.at(k));
   const state = (i: number): FlowState => (i < now ? "done" : i === now ? "now" : "todo");
-  const sent = b >= 2;
-  const scenes = b >= 3;
-  const moving = b >= 4;
-  const inVideo = b >= 5;
+  const ideaOn = s.at("idea");
+  const sent = s.at("agent");
+  const scenes = s.at("scenes");
+  const moving = s.at("motion");
+  const inVideo = s.at("video");
 
   return (
     <div className="absolute inset-0">
@@ -130,7 +135,7 @@ export default function S23IdeaToAnimation({ step }: SlideProps) {
 
       {/* the idea and its references */}
       <div className="absolute" style={{ left: IDEA.x, top: IDEA.y }}>
-        <Show on={b >= 1} from="start" className="flex flex-col gap-[22px]">
+        <Show on={ideaOn} from="start" className="flex flex-col gap-[22px]">
           <div className="flex flex-col gap-[14px] rounded-[24px] px-[26px] py-[22px]" style={{ width: IDEA.w, background: D.panel, border: `2px solid ${D.sky}` }}>
             <div className="flex items-center gap-[18px]">
               <Icon icon={BulbIcon} size={46} color={D.sky} stroke={1.7} />
@@ -162,7 +167,7 @@ export default function S23IdeaToAnimation({ step }: SlideProps) {
       </div>
 
       {/* the agent */}
-      <Show on={b >= 1} from="up" delay={200} className="absolute flex flex-col items-center gap-[10px]" style={{ left: AGENT.x - 108, top: AGENT.y - 20 }}>
+      <Show on={sent} from="up" delay={350} className="absolute flex flex-col items-center gap-[10px]" style={{ left: AGENT.x - 108, top: AGENT.y - 20 }}>
         <WamdaActor look={lookFor(23)} act={sent && !inVideo ? "thinking" : "idle"} scale={3} glow={sent} />
         <span className="text-[32px] font-black" style={{ color: D.agent }}>
           {S23.agent}
@@ -232,14 +237,11 @@ export default function S23IdeaToAnimation({ step }: SlideProps) {
       </Show>
 
       <SketchLayer>
-        <Arrow from={[IDEA.x - 14, IDEA.y + IDEA.mid]} to={[AGENT.x + 118, AGENT.y + 100]} color={D.sky} width={4} draw={b >= 2} seed={2} />
-        <Arrow from={[AGENT.x - 118, MID]} to={[SCN_X + SCN_W + 14, MID]} color={D.agent} width={4} draw={b >= 3} seed={5} />
-        <Arrow from={[SCN_X - 14, MID]} to={[VIDEO.x + VIDEO.w + 16, MID]} color={D.agent} width={4} draw={b >= 5} seed={8} />
+        <Arrow from={[IDEA.x - 14, IDEA.y + IDEA.mid]} to={[AGENT.x + 118, AGENT.y + 100]} color={D.sky} width={4} draw={sent} seed={2} />
+        <Arrow from={[AGENT.x - 118, MID]} to={[SCN_X + SCN_W + 14, MID]} color={D.agent} width={4} draw={scenes} seed={5} />
+        <Arrow from={[SCN_X - 14, MID]} to={[VIDEO.x + VIDEO.w + 16, MID]} color={D.agent} width={4} draw={inVideo} seed={8} />
       </SketchLayer>
 
-      <Show on={b >= 6} from="up" className="absolute inset-x-0 text-center text-[44px] font-black" style={{ top: 860, color: D.mist }}>
-        {S23.closing}
-      </Show>
       </TrackBody>
     </div>
   );

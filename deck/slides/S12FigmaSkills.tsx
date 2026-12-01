@@ -55,7 +55,7 @@ export default function S12FigmaSkills({ step }: SlideProps) {
       {/* the row: Figma MCP · agent · Skill (RTL: Skill on the right) */}
       <div className="absolute" style={{ left: 960 - 130, top: ROW_Y - 150, transform: up ? "scale(.9)" : "none", transformOrigin: "top center", transition: `transform .6s ${EASE}` }}>
         <Show on={s.at("nodes")} from="up" className="flex flex-col items-center gap-[10px]">
-          <WamdaActor look={lookFor(12)} act={up && made < 3 ? "thinking" : "idle"} scale={3.6} glow={s.at("links")} />
+          <WamdaActor look={lookFor(11)} act={up && made < 3 ? "thinking" : "idle"} scale={3.6} glow={s.at("links")} />
           <span dir="ltr" className="text-[34px] font-black" style={{ color: D.agent }}>
             {S12.agent}
           </span>

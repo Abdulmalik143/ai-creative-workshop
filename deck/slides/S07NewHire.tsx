@@ -1,15 +1,21 @@
 "use client";
 
+import { Image01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import { SpeechBubble } from "@/components/lab/wamda/SpeechBubble";
 import { S07 } from "../content/copy";
-import { D } from "../theme";
+import { D, EASE, MONO } from "../theme";
 import { useBeats } from "../kit/beats";
 import { Show } from "../kit/Show";
-import { WamdaActor, type WamdaAct, type WamdaLook } from "../character/Wamda";
+import { Icon } from "../kit/ui";
+import { WamdaActor, bubbleTone, type WamdaAct, type WamdaLook } from "../character/Wamda";
 import { stepper, type BgLevel, type SlideProps, type StepDef } from "../types";
 
 export const steps: StepDef[] = [
-  { key: "silhouette", label: "ظل الوكيل (عند الدخول)" },
+  { key: "ask", label: "الظل يدخل ويسأل: متى التوليد بالنموذج، ومتى التوليد بالكود؟ (عند الدخول)" },
+  { key: "image", label: "الجواب: التوليد بالنماذج" },
+  { key: "code", label: "الجواب: التوليد بالكود" },
+  { key: "message", label: "الرسالة: الفرق في طريقة الإنتاج ومستوى التحكم" },
+  { key: "silhouette", label: "تختفي الإجابات، ويرجع الظل للنص تحت الضوء" },
   { key: "reveal", label: "الكشف: ومضة بالبرتقالي، ثم يسلّم بيده وفقاعة التعريف" },
   { key: "question", label: "كيف بتعلّمه طريقة شغلك؟" },
 ];
@@ -26,7 +32,20 @@ export function background(step: number): BgLevel {
  * The character, centred on the slide. The slide shows no headline (its name stays in the deck's navigation),
  * so no space is kept for one; the question appears under the character at the last stage.
  */
-const CHAR = { scale: 7, h: 76 * 7, top: (1080 - 76 * 7) / 2 };
+const CHAR = { scale: 7, w: 72 * 7, h: 76 * 7, top: (1080 - 76 * 7) / 2 };
+/**
+ * While he asks, he stands at the left edge (where the old «مقاطعة» slide had him), his question above, the two answers
+ * on the right, the image card first (right) as on slides 04–05. Then he glides to the centre for the reveal.
+ */
+const SIDE = { left: 130, top: 1080 - CHAR.h - 60 };
+const ASK = { left: 360, top: 96, font: 50, maxWidth: 1420 };
+const ANSWERS = { left: 680, top: 330, w: 1150, h: 640, gap: 30 };
+/** the core message takes the question's place at the top, over the answers */
+const MESSAGE = { left: 680, right: 90, top: 92 };
+const ANSWER_LOOK = [
+  { icon: Image01Icon, color: D.sky, tint: "rgba(165,216,255,.1)" },
+  { icon: SourceCodeIcon, color: D.agent, tint: "rgba(255,122,0,.1)" },
+];
 /** the reveal runs from REVEAL.delay for REVEAL.ms; then he waves (hand only) for two waves, then speaks */
 const REVEAL = { delay: 250, ms: 2000 };
 const BEAT = { greet: REVEAL.delay + REVEAL.ms + 100, speak: REVEAL.delay + REVEAL.ms + 100 + 2000 };
@@ -50,6 +69,8 @@ export default function S07NewHire({ step }: SlideProps) {
   const act: WamdaAct = !s.at("reveal") ? "idle" : s.is("reveal") && r === 1 ? "greeting" : "standing";
   const speaking = s.past("reveal") || (s.is("reveal") && r >= 2);
   const lit = s.at("reveal");
+  const asking = !s.at("silhouette");
+  const answered = Math.max(0, step - s.idx("ask"));
   return (
     <div className="absolute inset-0">
       {/* the spotlight on the centre axis: a neutral beam for the stranger, an orange one from the reveal.
@@ -70,12 +91,73 @@ export default function S07NewHire({ step }: SlideProps) {
       {/* no visible headline on this slide; kept for screen readers only, it takes no space */}
       <h1 className="sr-only">{S07.headline}</h1>
 
-      {/* the new hire, centred: the silhouette is there from the moment the slide opens */}
-      <div className="absolute left-1/2 -translate-x-1/2" style={{ top: CHAR.top }}>
-        {/* stays in place from silhouette to reveal: no slide, no movement, details hidden until the reveal */}
-        <Show on={s.at("silhouette")} from="fade" dur={1000}>
-          <WamdaActor look={look} act={act} scale={CHAR.scale} revealDelay={REVEAL.delay} revealMs={REVEAL.ms} glow={lit} />
-        </Show>
+      {/* the question he opens the slide with, and the two answers, one per click */}
+      <Show on={asking && !s.at("message")} from="fade" dur={350} className="absolute" style={{ left: ASK.left, top: ASK.top }}>
+        <div style={{ animation: "deck-glitch .4s .1s steps(2) both" }}>
+          <SpeechBubble key="ask" text={S07.ask} effect="words" interrupt tone={bubbleTone("silhouette")} tail="end" fontSize={ASK.font} maxWidth={ASK.maxWidth} />
+        </div>
+      </Show>
+      <ul className="absolute m-0 grid list-none grid-cols-2 p-0" style={{ left: ANSWERS.left, top: ANSWERS.top, width: ANSWERS.w, gap: ANSWERS.gap }}>
+        {S07.answers.map((a, i) => {
+          const l = ANSWER_LOOK[i];
+          return (
+            <Show
+              as="li"
+              key={a.name}
+              on={asking && answered > i}
+              from="up"
+              className="flex flex-col gap-[24px] rounded-[28px] px-[36px] py-[32px]"
+              style={{ height: ANSWERS.h, background: D.panel, border: `2px solid ${answered === i + 1 && asking ? l.color : D.line}` }}
+            >
+              <div className="flex items-center gap-[20px]">
+                <span className="flex h-[76px] w-[76px] flex-none items-center justify-center rounded-[20px]" style={{ background: l.tint }}>
+                  <Icon icon={l.icon} size={46} color={l.color} />
+                </span>
+                <div className="flex flex-col gap-[6px]">
+                  <h3 className="m-0 text-[44px] font-black leading-[1.15]" style={{ color: l.color }}>
+                    {a.name}
+                  </h3>
+                  <span dir="ltr" className="self-start text-[22px] font-bold" style={{ color: D.dim, fontFamily: MONO }}>
+                    {a.latin}
+                  </span>
+                </div>
+              </div>
+              <ul className="m-0 flex list-none flex-col gap-[14px] p-0">
+                {a.points.map((t, k) => (
+                  <li
+                    key={t}
+                    className="flex items-start gap-[14px] text-[29px] font-bold leading-[1.4]"
+                    style={{ color: D.mist, opacity: answered > i ? 1 : 0, transition: `opacity .4s ease ${answered > i ? 250 + k * 90 : 0}ms` }}
+                  >
+                    <span className="mt-[16px] h-[10px] w-[10px] flex-none rounded-full" style={{ background: l.color }} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Show>
+          );
+        })}
+      </ul>
+
+      {/* the core message, in the question's place */}
+      <Show on={asking && s.at("message")} from="up" className="absolute flex flex-col gap-[14px]" style={{ left: MESSAGE.left, right: MESSAGE.right, top: MESSAGE.top }}>
+        <p className="m-0 text-[42px] font-black leading-[1.4]" style={{ color: D.paper }}>
+          {S07.message.lead}
+        </p>
+        <p className="m-0 text-[32px] font-bold leading-[1.4]" style={{ color: D.agentSoft }}>
+          {S07.message.rest}
+        </p>
+      </Show>
+
+      {/* the new hire: at the left edge while he asks, then centred under the light; the same figure throughout */}
+      <div
+        className="absolute"
+        style={{ left: asking ? SIDE.left : 960 - CHAR.w / 2, top: asking ? SIDE.top : CHAR.top, transition: `left .9s ${EASE}, top .9s ${EASE}` }}
+      >
+        {/* details hidden until the reveal */}
+        <div style={{ animation: "deck-slam .55s cubic-bezier(.2,.9,.2,1) both" }}>
+          <WamdaActor look={look} act={s.is("ask") ? "questioning" : act} scale={CHAR.scale} revealDelay={REVEAL.delay} revealMs={REVEAL.ms} glow={lit} />
+        </div>
         {s.is("reveal") && (
           <div className="pointer-events-none absolute left-1/2 top-1/2" aria-hidden>
             <div className="absolute -left-[250px] -top-[250px] h-[500px] w-[500px] rounded-full" style={{ border: `6px solid ${D.agent}`, animation: "deck-tap 1.4s .9s ease-out both" }} />

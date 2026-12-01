@@ -55,7 +55,8 @@ export default function S31Checkpoints({ step }: SlideProps) {
           })}
         </ol>
 
-        <div dir="rtl" className="absolute flex flex-col items-center gap-[18px] text-center" style={{ left: 260, right: 260, top: 650 }}>
+        {/* as wide as the checkpoint line, so the owner's longer second line (2026-11-30) stays on one line */}
+        <div dir="rtl" className="absolute flex flex-col items-center gap-[18px] text-center" style={{ left: LINE.x, right: 1920 - LINE.x - LINE.w, top: 650 }}>
           {CHECKS.summary.map((t, i) => (
             <Show key={t} on={m >= i + 1} from="up">
               <span className="text-[38px] font-bold leading-[1.35]" style={{ color: D.mist }}>

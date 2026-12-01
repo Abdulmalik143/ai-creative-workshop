@@ -19,7 +19,7 @@ export const steps: StepDef[] = [
   { key: "connect", label: "مسار واحد من الأدوات إلى MCP" },
 ];
 
-const LOOK = lookFor(11);
+const LOOK = lookFor(10);
 const HUB = { x: 960, y: 520 };
 const AGENT = { x: 1640, y: 610 };
 

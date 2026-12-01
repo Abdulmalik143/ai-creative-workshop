@@ -37,14 +37,17 @@ export const KIND_LABEL: Record<ResourceKind, string> = {
   video: "شرح فيديو",
 };
 
-export type TrackId = "uiux" | "montage" | "motion" | "data" | "3d";
+export type TrackId = "research" | "uiux" | "montage" | "motion" | "data" | "code" | "3d";
 
+/** the tracks in the deck's order, with their slides (renumbered 2026-12-01; programming 34 and 3D 35 since the same day); a track with no resources is not listed on /deck/refs */
 export const TRACKS: { id: TrackId; name: string; slides: number[] }[] = [
+  { id: "research", name: "البحث والتغذية البصرية", slides: [18] },
   { id: "uiux", name: "تصميم UI/UX", slides: [19, 20, 21] },
   { id: "montage", name: "المونتاج", slides: [22] },
   { id: "motion", name: "الإنفوجرافيك والأنيميشن", slides: [23, 24, 25, 26, 27, 28, 29, 30, 31] },
-  { id: "data", name: "إدخال البيانات", slides: [32] },
-  { id: "3d", name: "3D", slides: [33] },
+  { id: "data", name: "إدخال البيانات", slides: [32, 33] },
+  { id: "code", name: "البرمجة", slides: [34] },
+  { id: "3d", name: "3D", slides: [35] },
 ];
 
 export type Resource = {
@@ -64,6 +67,11 @@ export type Resource = {
   logoKind?: "mark" | "icon";
   /** the logo tile's background when a mark needs a light one (default: the deck's dark tile) */
   tile?: string;
+  /**
+   * the tile on a device in dark mode, for a logo file that switches its own colour with the device's mode
+   * (Mobbin's file inverts itself to white in dark mode): `tile` is then the light-mode tile
+   */
+  tileDark?: string;
   /** a neutral glyph name when there is no logo we may use */
   glyph?: "mic" | "download" | "browser" | "play" | "news";
   track: TrackId;
@@ -104,7 +112,10 @@ export const RESOURCES: Resource[] = [
     kind: "official",
     note: "متاح لمشتركي Pro أو Team",
     logo: `${T}/mobbin.svg`,
-    tile: "#FFFFFF", // owner, 2026-11-24: the black official mark on a white tile (slide 19)
+    // the file turns its black mark white when the device is in dark mode (its own prefers-color-scheme rule), so the
+    // tile follows the device too: black mark on white in light mode, white mark on the dark tile in dark mode (owner, 2026-11-30)
+    tile: "#FFFFFF",
+    tileDark: "#16212e",
     track: "uiux",
     slide: 19,
   },
@@ -340,7 +351,7 @@ export const RESOURCES: Resource[] = [
     logo: `${M}/blender.png`,
     logoKind: "icon",
     track: "3d",
-    slide: 33,
+    slide: 35,
   },
 ];
 

@@ -42,7 +42,7 @@ export const DeckBackground = memo(function DeckBackground({ level }: { level: B
         }}
       />
 
-      {/* slide 07: the ASCII field, in orange */}
+      {/* slide 06 (the new hire): the ASCII field, in orange */}
       <div className="absolute inset-0" style={{ opacity: ascii ? 1 : 0, transition: "opacity .7s ease" }}>
         {mounted && <GradientASCII colors={ASCII_ORANGE} shape="horizon" intro mouseInteraction clickEffect="wave" dpr={1} className="absolute inset-0" />}
         {/* keeps the title (top) and the character (middle) clear of the glyphs */}

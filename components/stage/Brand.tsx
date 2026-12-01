@@ -16,3 +16,20 @@ export function RakayaLogo({ height = 64, className = "", style, white = false }
     />
   );
 }
+
+/**
+ * The official Takween logo (dark-mode version: white wordmark + coloured blocks), as the owner supplied it
+ * (illustrator/شعار تكوين/SVG/DARK MODE/SVG/Asset 4.svg), unaltered.
+ */
+export function TakweenLogo({ height = 64, className = "", style }: { height?: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    <img
+      src={asset("/brand/takween.svg")}
+      alt="تكوين"
+      height={height}
+      style={{ height, width: "auto", ...style }}
+      className={className}
+      draggable={false}
+    />
+  );
+}

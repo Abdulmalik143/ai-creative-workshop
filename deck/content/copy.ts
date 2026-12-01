@@ -3,6 +3,8 @@
  * Speaker notes live in ./notes.ts and never render on a slide.
  */
 
+import { asset } from "@/lib/asset";
+
 export const WORKSHOP = {
   title: "الذكاء الاصطناعي في المجالات الإبداعية",
   titleLines: ["الذكاء الاصطناعي", "في المجالات الإبداعية"],
@@ -34,16 +36,6 @@ export const S03 = {
   closing: { a: "استلام المخرجات", vs: "vs", b: "العمل داخل المشروع" },
   /** words inside the two little illustrations */
   art: { request: "طلب", output: "المخرجات", project: "مشروعك", task: "مهمة" },
-} as const;
-
-export const S04 = {
-  question: "طيب يا عبدالملك، حتى الشات صار يقدر يرتبط بالأدوات وينفّذ مهام، أجل وش الفرق؟",
-  points: [
-    "وصول مباشر لملفات المشروع.",
-    "مهما كبر المشروع، يقدر يستكشف ملفاته ومصادره المتاحة.",
-    "يعدّل ملفات متعددة ومترابطة.",
-    "بدون الحاجة لإعادة إرسال الملفات كل مرة.",
-  ],
 } as const;
 
 export const S05 = {
@@ -81,6 +73,43 @@ export const S06 = {
 } as const;
 
 export const S07 = {
+  /**
+   * The slide opens with the silhouette asking about the two comparisons before it (owner, 2026-11-30; it replaces the
+   * removed «مقاطعة» slide). The two answers and the core message are the owner's wording (2026-11-30).
+   */
+  ask: "طيب يا عبدالملك، متى أستخدم التوليد بالنموذج، ومتى أستخدم التوليد بالكود؟",
+  answers: [
+    {
+      name: "التوليد بالنماذج",
+      latin: "Model-based Generation",
+      points: [
+        "الإبداع والواقعية البصرية.",
+        "استكشاف الأفكار والتنويعات.",
+        "محاكاة الخامات والإضاءة.",
+        "توليد المشاهد المعقدة.",
+        "الحركة الطبيعية والسينمائية.",
+        "سرعة الإنتاج الأولي.",
+      ],
+    },
+    {
+      name: "التوليد بالكود",
+      latin: "Code-based Generation",
+      points: [
+        "إنتاج الفيديوهات والموشن جرافيك والأنيميشن.",
+        "التحكم الدقيق في الحركة والتوقيت.",
+        "حرية التعديل والتخصيص.",
+        "دقة النصوص والعناصر البصرية.",
+        "التحكم في الدقة والمقاسات وجودة التصدير.",
+        "الاتساق البصري وإعادة الاستخدام.",
+        "الأتمتة وإضافة التفاعل.",
+      ],
+    },
+  ],
+  /** the slide's core message, on its own click, in the question's place */
+  message: {
+    lead: "الفرق مو في نوع المحتوى اللي نقدر ننتجه، وإنما في طريقة إنتاجه ومستوى التحكم فيه.",
+    rest: "ممكن ننتج فيديو بالطريقتين، لكن لكل طريقة إمكانياتها ومميزاتها.",
+  },
   headline: "«عندك موظف جديد!»",
   question: "«تخيّل إنك وظّفت AI Agent اليوم… كيف بتعلّمه طريقة شغلك؟»",
   /** his speech bubble after the greeting (the owner's wording, 2026-11-24) */
@@ -219,12 +248,18 @@ export const S17 = {
 export const S18 = {
   title: "«الذكاء الاصطناعي في مختلف المجالات»",
   sub: "«وين نقدر نوظّف الذكاء الاصطناعي؟»",
+  /**
+   * The seven tracks first, right to left, in the deck's order (owner, 2026-11-30 / 2026-12-01): research and visual
+   * inspiration as one section, then the other tracks, programming before 3D, 3D last. The other seven follow on the
+   * second row.
+   */
   domains: [
-    "البرمجة",
+    "البحث والتغذية البصرية",
     "تصميم UI/UX",
     "المونتاج",
     "الإنفوجرافيك والأنيميشن",
     "إدخال البيانات (Data Entry)",
+    "البرمجة",
     "3D",
     "الهوية البصرية",
     "صناعة المحتوى",
@@ -232,15 +267,10 @@ export const S18 = {
     "التصميم الداخلي",
     "التصميم المعماري",
     "تطوير الألعاب",
-    "البحث والتغذية البصرية",
     "تصميم الجرافيك",
   ],
-  /**
-   * indexes into `domains`: the five practical tracks (slides 19–28), highlighted by themselves once the grid has
-   * appeared. They sit side by side in the grid's first row (columns 2–6 of 7), so they read as one centred row,
-   * right to left, in track order. «البرمجة» (index 0) stays a normal card: covered earlier, said aloud.
-   */
-  focus: [1, 2, 3, 4, 5],
+  /** indexes into `domains`: the seven tracks, the whole first row, lit one after another once the grid is in */
+  focus: [0, 1, 2, 3, 4, 5, 6],
 } as const;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -249,15 +279,55 @@ export const S18 = {
  * slide's own line, when it helps, sits under it as the sub-heading.
  */
 export const TRACK = {
+  research: "البحث والتغذية البصرية",
   uiux: "تصميم UI/UX",
   montage: "المونتاج",
   motion: "الإنفوجرافيك والأنيميشن",
   data: "إدخال البيانات",
+  code: "البرمجة",
   d3: "3D",
 } as const;
 
-// Slides 19–28: the five practical tracks. Short Saudi-dialect headings only; links and caveats live in
+// Slides 18–35: the practical tracks. Short Saudi-dialect headings only; links and caveats live in
 // content/resources.ts, the long explanations in content/notes.ts.
+
+/**
+ * Slide 18 (new, owner 2026-12-01): research and visual inspiration as one section. Four independent uses from the
+ * owner's own design work, one per click, right to left then top to bottom. Each card carries a tag that says which
+ * half of the section it belongs to. The examples are illustrative shapes: no real companies, videos or libraries.
+ */
+export const RESEARCH = {
+  sub: "كيف أبحث بالذكاء الاصطناعي؟",
+  tags: { research: "بحث", visual: "تغذية بصرية" },
+  uses: [
+    {
+      tag: "research",
+      title: "المنافسين والمراجع",
+      line: "أشرح للوكيل فكرة العميل واللي يبغاه، ويطلع لي منافسين ومراجع قريبة بسرعة، مثل دراسات الحالة (Case Studies).",
+      ask: "عميل يبغى هوية لعيادة أسنان حديثة",
+      result: "Case Study",
+    },
+    {
+      tag: "visual",
+      title: "المصطلح البصري",
+      line: "أعطيه صورة مرجعية أو أكثر، أو أوصف له الشكل، ويقترح المصطلح وكلمات بحث أستخدمها في Pinterest ومنصات الإلهام.",
+      term: "Glassmorphism",
+      keywords: ["frosted glass UI", "glass card", "blur background"],
+    },
+    {
+      tag: "visual",
+      title: "مكوّن محدد",
+      line: "أحدد له الكومبوننت اللي أحتاج له إلهام، ويدوّر عليه في مكتبات المكوّنات ويطلع لي أمثلة أختار منها اللي يناسب واجهتي.",
+      ask: "Pricing Card",
+    },
+    {
+      tag: "research",
+      title: "شروحات يوتيوب",
+      line: "أحدد أداة أو موضوع أبغى أتعلمه، ويرشّح لي شروحات يوتيوب تناسب المطلوب.",
+      ask: "Blender للمبتدئين",
+    },
+  ],
+} as const;
 
 export const S19 = {
   sub: "خلّ الوكيل يشتغل داخل Figma",
@@ -386,7 +456,6 @@ export const S23 = {
   /** over the storyboard group, then one label per frame, right to left */
   storyboard: "Storyboard",
   scenes: ["مشهد 1", "مشهد 2", "مشهد 3"],
-  closing: "«من مراجع وفكرة إلى مشاهد متحركة قابلة للتطوير.»",
 } as const;
 
 export const S24 = {
@@ -451,7 +520,6 @@ export const JOURNEY = {
     { label: "التنفيذ", chain: ["تصوير الموقع", "البناء في Remotion", "المسودات"] },
     { label: "جولات التعديل", line: "ست جولات تعديل حتى النسخة النهائية." },
     { label: "الرندر النهائي", line: "فيديو 21.3 ثانية بدقة 1920×1080، ويشتغل في HyperFrames." },
-    { label: "الملخص والتيزر", line: "ملخص الأدوات، ثم برومبت لتيزر موقع ركايا (30 ثانية)." },
   ],
 } as const;
 
@@ -471,14 +539,23 @@ export const DIALOGUE = {
   sub: "الحوار: كيف يسأل Claude وكيف تجاوب",
   claude: "كيف يسأل Claude",
   you: "كيف تجاوب",
-  /** one row per pair: what Claude does ↔ how you answer */
+  /**
+   * One row per exchange: Claude's question ↔ your direct answer to that same question (owner, 2026-11-28).
+   * «» = the owner's own words in the session; the rest is phrased from the session summary.
+   */
   rows: [
-    { claude: "يراجع الملفات والموقع أولًا، ثم يبني أسئلته على ما وجد", you: "ردود قصيرة على كل نقطة باقتباسها" },
-    { claude: "يجمع الأسئلة في جولة وحدة، ومع كل سؤال اقتراحه", you: "تختار من الأزرار بضغطة" },
-    { claude: "يعرض خيارات بأزرار، ويحدد الموصى به", you: "ملاحظات مربوطة بالثانية: 00:01 و00:07" },
-    { claude: "يطلب الموافقة قبل أي تثبيت أو تنزيل", you: "«مو أسفلها، إلى الأعمال المختارة»" },
-    { claude: "يعيد صياغة «وش فهمت» قبل التعديلات الكبيرة", you: "«شوف الوقت المناسب معاك وطبّقه»" },
-    { claude: "يعرض صورًا ثابتة ومسودات عند كل مرحلة", you: "«جرّب، وإذا قلت رجّعه رجّعه»" },
+    { claude: "وش ملاحظاتك على المسودة؟", you: "ملاحظة مربوطة بالثانية: عند 00:01 وعند 00:07" },
+    { claude: "قبل التعديل الكبير، هذا اللي فهمته. صح؟", you: "صح، طبّق" },
+  ],
+  /** general habits, kept apart from the question-and-answer examples */
+  tipsTitle: "نصائح عامة",
+  tips: [
+    "يراجع الملفات والموقع أولًا، ثم يبني أسئلته على ما وجد",
+    "يجمع الأسئلة في جولة وحدة، ومع كل سؤال اقتراحه",
+    "يعرض الخيارات بأزرار ويحدد الموصى به، وأنت تختار بضغطة",
+    "رد قصير على كل نقطة، مع اقتباسها",
+    "يطلب الموافقة قبل أي تثبيت أو تنزيل",
+    "يعرض صورًا ثابتة ومسودات عند كل مرحلة",
   ],
 } as const;
 
@@ -490,7 +567,7 @@ export const CONFIRM = {
   reasons: [
     { title: "يكتفي أحيانًا بالسؤال", chat: [{ who: "claude", text: "رد بأسئلة بدل التنفيذ", ghost: true }, { who: "you", text: "«ما سويت هذي التعديلات»" }] },
     { title: "القرارات تتغيّر مع الوقت", chat: [{ who: "you", text: "«لا تُظهر أنيميشن الهيرو»", old: true }, { who: "divider" }, { who: "you", text: "«أبرز أنيميشن الهيرو»" }] },
-    { title: "الغموض يحتاج تثبيت", chat: [{ who: "you", text: "«\u206613–15\u2069 ثانية»" }, { who: "claude", text: "لأي جزء؟" }, { who: "you", text: "«مو أسفلها، إلى الأعمال المختارة»" }] },
+    { title: "الغموض يحتاج تثبيت", chat: [{ who: "you", text: "«\u206613–15\u2069 ثانية»" }, { who: "claude", text: "لأي جزء؟" }, { who: "you", text: "لقطة الأعمال المختارة، من الثانية 13 إلى 15" }] },
     { title: "الافتراض المعقول ممكن ما يطابق رؤيتك", chat: [{ who: "claude", text: "في نسخة صار الهيرو صورة ثابتة بدل الفيلم", ghost: true }] },
     { title: "آخر قرار هو المرجع", chat: [{ who: "you", text: "«\u206610–15\u2069 ثانية»", old: true }, { who: "you", text: "«\u206620–30\u2069 ثانية»", old: true }, { who: "you", text: "«20 ثانية تقريبًا»" }] },
   ],
@@ -508,7 +585,7 @@ export const CHECKS = {
   ],
   summary: [
     "هدف واضح، ثم مراجعة على مراحل.",
-    "تأكيد عند كل منعطف، بدل تصحيح النتيجة بعد ما تطلع.",
+    "خلّ كلود يرجع لك عند كل نقطة مهمة في بالك، قبل ما يكمّل على افتراض وتضطر تصحّح النتيجة.",
     "قل «طبّق» صراحة لما تبغى التنفيذ مو الاقتراح.",
   ],
   result: "من فكرة إلى فيديو نهائي في جلسة وحدة، عبر ست نسخ.",
@@ -535,17 +612,60 @@ export const S27 = {
   data: "البيانات",
 } as const;
 
+/**
+ * Slide 32 (new, owner 2026-11-30): the job-application skill, after the data-entry slide, in the same track.
+ * Two folders side by side, slide 08's folder: right = the skill itself (orange), left = the applicant's own files
+ * (blue, like a Mac folder). The skill's entries come from the owner's repo (job-application-preparer: SKILL.md,
+ * references/, assets/, agents/); it has no script file. The applicant's files are generic names only: no real data.
+ */
+export const JOB = {
+  sub: "سكيل يجهّز تقديمك على الوظائف",
+  skill: {
+    root: "job-application-preparer/",
+    role: "كيف يشتغل السكيل",
+    entries: [
+      { name: "SKILL.md", kind: "file" },
+      { name: "references/", kind: "dir" },
+      { name: "assets/", kind: "dir" },
+      { name: "agents/", kind: "dir" },
+    ],
+  },
+  files: {
+    root: "my-files/",
+    role: "المعلومات والملفات اللي يبني عليها التقديم",
+    entries: [
+      { name: "CV.pdf", kind: "pdf", label: "السيرة الذاتية" },
+      { name: "personal-info.md", kind: "file", label: "البيانات الشخصية" },
+      { name: "graduation.jpg", kind: "image", label: "شهادة التخرج" },
+      { name: "attachments/", kind: "dir", label: "مرفقات داعمة" },
+    ],
+  },
+  share: "«راح أشارككم السكيل.»",
+} as const;
+
+/**
+ * Slide 34 (new, owner 2026-12-01): the programming track, «مسار البرمجة». Only a title, the line under it, and the
+ * owner's image in the middle (public/deck/media/s34-code/image.jpg, the file the owner attached, unaltered).
+ */
+export const CODE = {
+  title: "برمجة",
+  sub: "سيتم التدبيس",
+  image: asset("/deck/media/s34-code/image.jpg"),
+} as const;
+
 export const S28 = {
   sub: "من Product Sheet إلى 3D",
   /** first click: the 3D tool this slide uses, laid out like slide 27's tool block (owner's wording, 2026-11-24) */
   tool: { name: "Blender MCP", note: "راح نشارككم فيديو يوضّح طريقة الربط خطوة بخطوة." },
   flow: [{ label: "فكرة المنتج" }, { label: "Product Sheet", latin: true }, { label: "Claude + Blender MCP", latin: true }, { label: "3D Modeling", latin: true }, { label: "Review", latin: true }],
-  sheet: "Product Sheet · Loon Watch V4",
-  ask: "ابنِ مجسم الساعة من هذا المرجع",
+  ask: "ابنِ المجسم من هذا المرجع",
   analyzing: "يحلل الأشكال والتفاصيل",
   phases: ["الشكل الأساسي", "التفاصيل", "الخامات", "المجسم النهائي"],
-  model: "المجسم من ملف المشروع",
-  render: "رندر Cycles من المشروع",
+  /** last click: the second request in the same chat, then the drone's exploded-view loop (owner, 2026-11-30) */
+  askAnim: "سوّ أنيميشن للدرون وهو يتفكك لأجزائه",
+  animating: "يجهّز أنيميشن التفكيك",
+  animDone: "أنيميشن التفكيك جاهز",
+  model: "المجسم النهائي",
 } as const;
 
 export const S29 = {

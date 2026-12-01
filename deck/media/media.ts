@@ -115,12 +115,11 @@ export const MEDIA = {
   } as InfographicExample,
 
   /**
-   * Slide 28 (key kept as s27): the presenter's own project, Loon Watch V4 (~/Desktop/Blender/mcp/Loon-Watch-v4/reference_rebuild).
-   * Exported on 2026-11-23 without saving or changing the .blend:
-   *   sheet   the Product Sheet packed inside the .blend (the image the model was built from), byte for byte
-   *   model   exterior assemblies at the final assembled frame (900), glTF binary, modifiers applied, text baked
-   *           to mesh; internal parts (PCB, battery…) left out because they are not visible when assembled
-   *   render  qa/cycles_hd_0900.png from the same project (Cycles, 1080x1920), saved as JPEG
+   * The 3D slide (key kept as s27): an unbranded compact camera drone (owner's pick, 2026-11-30; the Loon Watch V4
+   * example was removed on 2026-11-28 and its old files stay unreferenced in the same folder).
+   *   sheet   the Product Sheet the owner made with ChatGPT Image (1448×1086), the reference the model is built from
+   *   model   the drone built in Blender through Blender MCP, glTF binary with per-part extras (phase, explode,
+   *           order) for ProductModel; source .blend in .work/s33-drone/. No Blender render (owner).
    */
   /**
    * S22: the two app logos on 3D slabs (deck/kit/LogoSlabs3D.tsx).
@@ -136,8 +135,7 @@ export const MEDIA = {
   },
 
   s27: {
-    sheet: asset("/deck/media/s27/loon-product-sheet.png"),
-    model: asset("/deck/media/s27/loon-watch.glb"),
-    render: asset("/deck/media/s27/loon-render-cycles.jpg"),
+    sheet: asset("/deck/media/s27/drone-product-sheet.webp") as string | undefined,
+    model: asset("/deck/media/s27/drone.glb") as string | undefined,
   },
 } as const;

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useStage } from "@/components/stage/Stage";
-import { RakayaLogo } from "@/components/stage/Brand";
+import { TakweenLogo } from "@/components/stage/Brand";
 import { useStageLoop } from "@/lib/useStageLoop";
 import { place } from "@/covers/kit/Cursor";
 import { clamp, ease, lerp, seg, type V } from "@/covers/kit/math";
@@ -19,7 +19,7 @@ export const steps: StepDef[] = [{ key: "cover", label: "الغلاف" }];
  * The approved cover «مجسّم» (covers/lab/viewport), carried into the deck:
  * the title is a solid with depth, the mind orbits the camera with the pointer, the agent keeps the bounding box.
  * The mind is the presenter's real mouse (no drawn copy of it); the agent's pointer follows it as before.
- * Deck changes: a dark, clean ground with a faint edge glow (DeckBackground "cover"), the white Rakaya lockup
+ * Deck changes: a dark, clean ground with a faint edge glow (DeckBackground "cover"), the official Takween logo
  * centred at the top, the subtitle and the presenter under the title, and the deck's colours
  * (mind = Atmosphere blue, agent = Wamda orange).
  * The gallery version at /cover/viewport is untouched.
@@ -39,6 +39,13 @@ const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(
  * edge. 42 leaves ~9px under the dots and ~6px under the box at the resting angle, ≥4px on both through the sway.
  */
 const LINE1_LIFT = 42;
+/**
+ * The whole intro block (3D title + its box, the subtitle, the presenter) sits this many px lower than first built,
+ * moved as one unit (owner, 2026-11-28); the scripted pointers move with it so they still land on the same spots.
+ */
+const SHIFT = 40;
+/** the Takween logo: 70% of the first size (72 px), same top-centre position (owner, 2026-11-28) */
+const LOGO_H = 72 * 0.7;
 
 export default function S01Cover(_: SlideProps) {
   const { pointer, active } = useStage();
@@ -90,8 +97,8 @@ export default function S01Cover(_: SlideProps) {
       set(gz.current, [0, 0, 1]);
 
       const scripted: { mind: V; agent: V } = {
-        mind: { x: lerp(1600, 1420, ease(seg(t, 0.4, 3))), y: lerp(150, 330, ease(seg(t, 0.4, 3))) },
-        agent: { x: 380, y: 640 },
+        mind: { x: lerp(1600, 1420, ease(seg(t, 0.4, 3))), y: lerp(150, 330, ease(seg(t, 0.4, 3))) + SHIFT },
+        agent: { x: 380, y: 640 + SHIFT },
       };
       const cur = stepFollow(follow.current, { t, liveFrom: 3.5, active, pointer: p, scripted, agentOffset: { x: -90, y: 90 }, agentK: 0.06 });
       place(mindRef.current, cur.mind, seg(t, 0.3, 0.6));
@@ -106,6 +113,8 @@ export default function S01Cover(_: SlideProps) {
 
   return (
     <div className="absolute inset-0 overflow-hidden">
+      {/* the 3D title and its box, moved down by SHIFT (the subtitle below takes the same SHIFT); the logo and the gizmo stay */}
+      <div className="absolute inset-0" style={{ transform: `translateY(${SHIFT}px)` }}>
       <div className="absolute inset-0" style={{ perspective: 1750, perspectiveOrigin: "50% 26%" }}>
         <div ref={worldRef} className="absolute" style={{ left: 960, top: 400, width: 0, height: 0, transformStyle: "preserve-3d" }}>
           <div className="absolute" style={{ left: -800, top: -190, width: 1600, height: 380, transformStyle: "preserve-3d" }}>
@@ -145,6 +154,7 @@ export default function S01Cover(_: SlideProps) {
           </div>
         </div>
       </div>
+      </div>
 
       {/* gizmo */}
       <svg className="absolute left-[96px] top-[96px]" width="120" height="120" viewBox="0 0 120 120" aria-hidden>
@@ -154,12 +164,12 @@ export default function S01Cover(_: SlideProps) {
         <line ref={gx} x1="60" y1="60" x2="60" y2="60" stroke={D.azure} strokeWidth="4" strokeLinecap="round" />
       </svg>
 
-      {/* the full Rakaya lockup, all white, once, centred above the title */}
+      {/* the official Takween logo (dark-mode version), once, centred above the title */}
       <div className="absolute inset-x-0 top-[56px] flex justify-center">
-        <RakayaLogo white height={72} />
+        <TakweenLogo height={LOGO_H} />
       </div>
 
-      <div className="absolute inset-x-0 top-[748px] flex flex-col items-center gap-[26px]" style={{ animation: "an-fade-in 1s 1.4s both cubic-bezier(.16,1,.3,1)" }}>
+      <div className="absolute inset-x-0 flex flex-col items-center gap-[26px]" style={{ top: 748 + SHIFT, animation: "an-fade-in 1s 1.4s both cubic-bezier(.16,1,.3,1)" }}>
         <p className="m-0 text-[64px] font-medium leading-none">
           <span style={{ color: D.sky }}>{WORKSHOP.subtitle.mind}</span>
           <span style={{ color: D.dim }}>{WORKSHOP.subtitle.sep}</span>

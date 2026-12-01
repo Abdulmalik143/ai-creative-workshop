@@ -3,29 +3,32 @@
 import { DIALOGUE, TRACK } from "../content/copy";
 import { D, EASE } from "../theme";
 import { useBeats } from "../kit/beats";
+import { Show } from "../kit/Show";
 import { SlideTitle } from "../kit/ui";
 import { TrackBody } from "../kit/Sim";
 import { stepper, type SlideProps, type StepDef } from "../types";
 import { asset } from "@/lib/asset";
 
 export const steps: StepDef[] = [
-  { key: "r1", label: "يراجع ويسأل ↔ ردود قصيرة، ويجمع الأسئلة ↔ أزرار" },
-  { key: "r2", label: "خيارات بأزرار ↔ ملاحظات بالثانية، يطلب الموافقة ↔ تصحيح مباشر" },
-  { key: "r3", label: "«وش فهمت» ↔ تفويض، صور ومسودات ↔ تجربة قابلة للتراجع" },
+  { key: "r1", label: "سؤال وجواب: ملاحظات المسودة، و«هذا اللي فهمته»" },
+  { key: "tips", label: "نصائح عامة: المراجعة، جولة الأسئلة، الأزرار، الموافقة، المسودات" },
 ];
 
 const COL = { w: 800, gap: 60, y: 262, rowGap: 18 };
 const X0 = (1920 - COL.w * 2 - COL.gap) / 2;
+const TIPS_Y = 750;
 
 /**
- * The session as a conversation (owner's summary, 2026-11-25): what Claude does on the right, how you answer on the left,
- * as chat bubbles. Each click adds two pairs; inside a pair Claude speaks first, your answer follows.
+ * The session as a conversation (owner's summary, 2026-11-25; reworked 2026-11-28): each row is one exchange, Claude's
+ * question on the right and your direct answer to it on the left, as chat bubbles. Each click adds two rows; inside a
+ * row Claude asks first, your answer follows. The general habits come last, apart from the examples, in their own box.
  */
 export default function S29Dialogue({ step }: SlideProps) {
   const s = stepper(steps, step);
   const MARKS = [100, 600, 1100, 1600];
-  const beats = [useBeats(step, s.idx("r1"), MARKS), useBeats(step, s.idx("r2"), MARKS), useBeats(step, s.idx("r3"), MARKS)];
-  // bubble k of the slide (0..23 in pairs): visible when its click's beat has fired
+  // two rows, one click (owner, 2026-11-30: the timing and «try it» rows were removed with their click)
+  const beats = [useBeats(step, s.idx("r1"), MARKS)];
+  // bubble k of a click (two rows per click): visible when its click's beat has fired
   const shown = (row: number, you: boolean) => {
     const click = Math.floor(row / 2);
     const k = (row % 2) * 2 + (you ? 1 : 0);
@@ -53,6 +56,23 @@ export default function S29Dialogue({ step }: SlideProps) {
             ))}
           </div>
         </div>
+
+        {/* the general habits, apart from the examples */}
+        <Show on={s.at("tips")} from="up" className="absolute rounded-[26px] px-[36px] py-[24px]" style={{ left: X0, top: TIPS_Y, width: COL.w * 2 + COL.gap, background: D.panel, border: `2px solid ${D.lineStrong}` }}>
+          <div dir="rtl">
+            <span className="mb-[16px] block text-[30px] font-black" style={{ color: D.mist }}>
+              {DIALOGUE.tipsTitle}
+            </span>
+            <ul className="m-0 grid list-none grid-cols-2 gap-x-[48px] gap-y-[12px] p-0">
+              {DIALOGUE.tips.map((t) => (
+                <li key={t} className="flex items-start gap-[14px] text-[25px] font-bold leading-[1.4]" style={{ color: D.paper }}>
+                  <span className="mt-[13px] h-[10px] w-[10px] shrink-0 rounded-full" style={{ background: D.agent }} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Show>
       </TrackBody>
     </div>
   );

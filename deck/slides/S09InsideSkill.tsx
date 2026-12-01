@@ -63,13 +63,16 @@ function Preview({ k }: { k: number }) {
   if (k === 1)
     return (
       <div className="grid h-full grid-cols-2 gap-[10px]">
-        <div className="flex items-center justify-center rounded-[10px]" style={{ background: D.ink }}>
-          <img src={asset("/brand/rakaya.svg")} alt="" style={{ height: 40 }} />
+        {/* the official Takween logo (owner, 2026-11-28); no Rakaya mark or pattern anywhere in the deck */}
+        <div className="flex items-center justify-center rounded-[10px] px-[10px]" style={{ background: D.ink }}>
+          <img src={asset("/brand/takween.svg")} alt="" style={{ height: 34, maxWidth: "100%", objectFit: "contain" }} />
         </div>
-        <div className="rounded-[10px]" style={{ background: `${D.ink} url(${asset("/brand/rakaya-icon.svg")}) center/38px 38px` }} />
-        <div className="relative overflow-hidden rounded-[10px]" style={{ background: D.panel3 }}>
-          <div className="absolute -inset-[30%] -rotate-[24deg] opacity-25" style={{ background: `url(${asset("/brand/rakaya.svg")}) center/120px auto` }} />
-        </div>
+        {/* pattern.svg and watermark.png: empty slots until the owner supplies Takween's own files (no stand-in identity) */}
+        {["pattern.svg", "watermark.png"].map((f) => (
+          <div key={f} dir="ltr" className="flex items-center justify-center rounded-[10px] text-[15px] font-bold" style={{ background: D.ink, border: `1.5px dashed ${D.line}`, color: D.faint, fontFamily: MONO }}>
+            {f}
+          </div>
+        ))}
         <div className="flex items-center justify-center rounded-[10px] text-[40px] font-black" style={{ background: D.ink, color: D.mist }}>
           أب
         </div>

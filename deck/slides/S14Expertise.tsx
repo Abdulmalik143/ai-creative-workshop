@@ -198,7 +198,7 @@ export default function S14Expertise({ step }: SlideProps) {
         {/* the agent */}
         <div className="absolute left-[110px] top-[176px]">
           <Show on={handed} from="end">
-            <WamdaActor look={lookFor(14)} act={s.is("components") && made < 3 ? "thinking" : "idle"} scale={2.5} shadow={false} />
+            <WamdaActor look={lookFor(13)} act={s.is("components") && made < 3 ? "thinking" : "idle"} scale={2.5} shadow={false} />
           </Show>
         </div>
 

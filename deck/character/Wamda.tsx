@@ -6,7 +6,7 @@ import { D } from "../theme";
 
 /**
  * Wamda in the deck. The sprite is the lab's pixel-art Wamda, generated from the reference video
- * (source-assets/Wamda.mp4 in ai-agent-course): orange hoodie, glasses, headphones, black details.
+ * (.work/wamda/Wamda.mp4): orange hoodie, glasses, headphones, black details.
  *
  * Two axes, kept apart:
  *   look  = what the audience is allowed to see: silhouette before slide 07, the reveal during it, orange after.
@@ -16,8 +16,8 @@ import { D } from "../theme";
 export type WamdaLook = "silhouette" | "reveal" | "orange";
 export type WamdaAct = "idle" | "speaking" | "questioning" | "thinking" | "waving" | "standing" | "greeting";
 
-/** The reveal happens on slide 07. Every slide asks this instead of deciding for itself. */
-export const REVEAL_SLIDE = 7;
+/** The reveal happens on slide 06 (07 before the owner removed the old slide 04 on 2026-11-30). Every slide asks this instead of deciding for itself. */
+export const REVEAL_SLIDE = 6;
 export function lookFor(slideNo: number): WamdaLook {
   if (slideNo < REVEAL_SLIDE) return "silhouette";
   if (slideNo === REVEAL_SLIDE) return "reveal";

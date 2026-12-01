@@ -24,7 +24,7 @@ import { stepper, type SlideProps, type StepDef } from "../types";
 
 export const steps: StepDef[] = [
   { key: "title", label: "العنوان والسؤال" },
-  { key: "domains", label: "تظهر المجالات الـ14 بتتابع سريع، وبعدها تبرز الخمسة تلقائيًا" },
+  { key: "domains", label: "تظهر المجالات الـ14 بتتابع سريع، وبعدها تبرز المسارات السبعة تلقائيًا" },
 ];
 
 type Domain = (typeof S18.domains)[number];
@@ -51,14 +51,19 @@ const FOCUS: readonly number[] = S18.focus;
 
 /** cards arrive in reading order (right to left, row by row); the five light up once the last card has landed */
 const ARRIVE_MS = 45;
-const HIGHLIGHT_AT = 14 * ARRIVE_MS + 700;
+const HIGHLIGHT_AT = S18.domains.length * ARRIVE_MS + 700;
 const STAGGER_MS = 90;
+
+/** seven cards to a row: the seven tracks fill the first row, the other seven the second */
+const COLS = 7;
+const GAP = 18;
+const CARD_W = (1920 - 2 * 110 - (COLS - 1) * GAP) / COLS;
 
 /**
  * Two stages, one click.
  *   title   : the heading and the question only
- *   domains : the 14 cards arrive quickly; then, by themselves, the five practical tracks (the grid's first row,
- *             columns 2–6) light up orange and the other nine step back. No card moves after it lands.
+ *   domains : the 14 cards arrive quickly; then, by themselves, the seven tracks (the whole first row) light up
+ *             orange one after another and the other seven step back. No card moves after it lands.
  * Going back hides the grid; coming forward again replays the arrival and the highlight.
  */
 export default function S18Domains({ step }: SlideProps) {
@@ -70,7 +75,7 @@ export default function S18Domains({ step }: SlideProps) {
     <div className="absolute inset-0">
       <SlideTitle sub={S18.sub}>{S18.title}</SlideTitle>
 
-      <ul className="absolute m-0 grid list-none grid-cols-7 gap-[18px] p-0" style={{ left: 110, right: 110, top: 400 }}>
+      <ul className="absolute m-0 flex list-none flex-wrap justify-center p-0" style={{ left: 110, right: 110, top: 400, gap: GAP }}>
         {S18.domains.map((name, i) => {
           const k = FOCUS.indexOf(i);
           const on = lit && k >= 0;
@@ -82,8 +87,9 @@ export default function S18Domains({ step }: SlideProps) {
               key={name}
               data-domain={name}
               data-state={on ? "on" : faded ? "faded" : shown ? "plain" : "hidden"}
-              className="relative flex h-[290px] flex-col items-center justify-center gap-[24px] rounded-[26px] px-[16px] text-center"
+              className="relative flex h-[290px] flex-none flex-col items-center justify-center gap-[24px] rounded-[26px] px-[14px] text-center"
               style={{
+                width: CARD_W,
                 background: on ? "rgba(255,122,0,.1)" : D.panel,
                 border: `2px solid ${on ? D.agent : D.line}`,
                 boxShadow: on ? `0 0 50px ${D.agent}33` : "none",

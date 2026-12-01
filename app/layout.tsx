@@ -22,7 +22,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ar" dir="rtl" className={`${thmanyah.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+      {/* suppressHydrationWarning: a browser extension or embedding browser adds attributes to <body> before React
+          loads (seen: location="localhost"); it only silences attribute mismatches on this one element */}
+      <body className="min-h-full" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

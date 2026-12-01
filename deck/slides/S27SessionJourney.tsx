@@ -13,7 +13,7 @@ const RAIL = { x: 110, y: 236, w: 1700 };
 const CARD = { x: 330, y: 420, w: 1260, h: 420 };
 
 /**
- * The session behind slide 26's video, as one rail of six stages (owner's summary, 2026-11-25). One click per stage:
+ * The session behind slide 26's video, as one rail of five stages (owner's summary, 2026-11-25; stage 06 removed 2026-11-28). One click per stage:
  * the stage lights on the rail and its one idea fills the card under it (a sentence, or a short chain of steps).
  */
 export default function S27SessionJourney({ step }: SlideProps) {

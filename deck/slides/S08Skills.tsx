@@ -20,7 +20,7 @@ export const steps: StepDef[] = [
   { key: "gather", label: "تتجمع في مجلد Skill وتنتقل للوكيل" },
 ];
 
-const LOOK = lookFor(8);
+const LOOK = lookFor(7);
 const AGENT = { x: 640, y: 640 }; // Wamda's centre
 const FOLDER_AT = { x: 1290, y: 600 };
 const FOLDER_HANDED = { x: 1000, y: 690 };
